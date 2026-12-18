@@ -1,6 +1,6 @@
-# Build the site from content/ and deploy dist/ to GitHub Pages.
-# The geometry (site-data/, content/borders/atoms.json) and the border
-# keyframes are committed, so CI needs no downloads: just npm ci and the build.
+# World at War moved to https://atlasathand.com/world-at-war/, and is changed and deployed from
+# github.com/atlas-at-hand/atlas-at-hand. This site only sends visitors there, keeping the rest of their address
+# (moved/index.html, and moved/404.html for any other page).
 name: Deploy to GitHub Pages
 
 on:
@@ -22,17 +22,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-      - run: npm test
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: dist
+          path: moved
 
   deploy:
     needs: build
